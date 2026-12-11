@@ -10,7 +10,7 @@ class FootstepsPlanningRightWithBallMultiGoalEnv(FootstepsPlanningEnv):
         options["foot"] = "right"
         options["has_obstacle"] = True
         options["obstacle_radius"] = 0.15
-        options["obstacle_position"] = np.array([0.3, 0], dtype=np.float32)
+        options.setdefault("obstacle_position", np.array([0.3, 0], dtype=np.float32))
         options["multi_goal"] = True
 
         super().__init__(train=train, visualize=visualize, render_mode=render_mode, options=options)
@@ -23,7 +23,7 @@ class FootstepsPlanningLeftWithBallMultiGoalEnv(FootstepsPlanningEnv):
         options["foot"] = "left"
         options["has_obstacle"] = True
         options["obstacle_radius"] = 0.15
-        options["obstacle_position"] = np.array([0.3, 0], dtype=np.float32)
+        options.setdefault("obstacle_position", np.array([0.3, 0], dtype=np.float32))
         options["multi_goal"] = True
 
         super().__init__(train=train, visualize=visualize, render_mode=render_mode, options=options)
@@ -35,7 +35,7 @@ class FootstepsPlanningAnyWithBallMultiGoalEnv(FootstepsPlanningEnv):
         options["shaped"] = True
         options["has_obstacle"] = True
         options["obstacle_radius"] = 0.15
-        options["obstacle_position"] = np.array([0.3, 0], dtype=np.float32)
+        options.setdefault("obstacle_position", np.array([0.3, 0], dtype=np.float32))
         options["multi_goal"] = True
 
         super().__init__(train=train, visualize=visualize, render_mode=render_mode, options=options)

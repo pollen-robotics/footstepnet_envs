@@ -37,6 +37,8 @@ class FootstepsPlanningEnv(gymnasium.Env):
             "shaped": True,
             # If True, the goal will be sampled in a 4x4m area, else it will be fixed at (0,0)
             "multi_goal": False,
+            # Half-size of the square area start (and multi-goal target) poses are sampled in [m]
+            "area": 2.0,
         }
         self.options.update(options or {})
 
@@ -265,14 +267,16 @@ class FootstepsPlanningEnv(gymnasium.Env):
 
         # Sampling starting position and orientation
         if start_foot_pose is None:
-            start_foot_pose = self.np_random.uniform([-2, -2, -math.pi], [2, 2, math.pi])
+            a = self.options["area"]
+            start_foot_pose = self.np_random.uniform([-a, -a, -math.pi], [a, a, math.pi])
 
         # Initializing the simulator
         self.simulator.init(*start_foot_pose, start_support_foot)
 
         if self.target_foot_pose is None:
             if self.options["multi_goal"]:
-                self.target_foot_pose = self.np_random.uniform([-2, -2, -math.pi], [2, 2, math.pi])
+                a = self.options["area"]
+                self.target_foot_pose = self.np_random.uniform([-a, -a, -math.pi], [a, a, math.pi])
             else:
                 self.target_foot_pose = np.array([0, 0, 0], dtype=np.float32)
 
