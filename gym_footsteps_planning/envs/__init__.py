@@ -25,3 +25,4 @@ from gym_footsteps_planning.envs.footsteps_planning_obstacle_multigoal import (
     FootstepsPlanningLeftObstacleMultiGoalEnv,
     FootstepsPlanningRightObstacleMultiGoalEnv,
 )
+from gym_footsteps_planning.envs.microduck import MicroduckAnyObstacleMultiGoalEnv

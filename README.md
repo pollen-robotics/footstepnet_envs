@@ -1,5 +1,10 @@
 [![codestyle](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
+> **Pollen Robotics fork — FootstepNet for Microduck.** Branch `microduck` adds the
+> `microduck-footsteps-any-obstacle-multigoal-v0` env (Microduck's feet, 5 cm steps), its training config, and the
+> tools to evaluate it, export the ONNX the robot runs, and use it. See [`microduck/README.md`](microduck/README.md).
+> Upstream behaviour is unchanged.
+
 # FootStepNet Envs : Footsteps Planning RL Environments for Fast On-line Bipedal Footstep Planning and Forecasting
 
 <img src="https://github.com/user-attachments/assets/056cf809-544b-4a97-b35f-bb06a846bae7" align="right" width="50%"/>

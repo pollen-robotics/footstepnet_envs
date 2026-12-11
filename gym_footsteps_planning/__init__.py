@@ -93,3 +93,10 @@ register(
     entry_point="gym_footsteps_planning.envs:FootstepsPlanningAnyObstacleMultiGoalEnv",
     max_episode_steps=90,
 )
+
+# Microduck (Pollen Robotics): see gym_footsteps_planning/envs/microduck.py and microduck/README.md
+register(
+    id="microduck-footsteps-any-obstacle-multigoal-v0",
+    entry_point="gym_footsteps_planning.envs:MicroduckAnyObstacleMultiGoalEnv",
+    max_episode_steps=50,
+)

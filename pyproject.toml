@@ -10,13 +10,29 @@ dependencies = [
     "sb3-contrib>=2.1.0",
     "mujoco>=3.1.5",
     "sbx-rl>=0.17.0",
-    "jax[cuda12]",
+    # jax >= 0.7 removed APIs tensorflow_probability (an sbx dependency) still uses: pinned, with flax to match
+    "jax[cuda12]==0.6.2",
+    "flax<0.11",
     "wandb",
     "tensorboard",
     "pygame>=2.6.1",
     "onnx>=1.18.0",
+    # microduck/export_onnx.py checks its export, and microduck/planner.py runs it
+    "onnxruntime>=1.20",
 ]
 requires-python = "==3.12.*"
+
+[tool.uv]
+# Install gym_footsteps_planning itself (editable, through setup.py), so scripts in subfolders such as microduck/
+# import it without having to run from the repository root.
+package = true
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["microduck/tests"]
+pythonpath = ["microduck"]
 
 [tool.ruff]
 # Same as Black.

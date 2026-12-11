@@ -45,3 +45,6 @@ footsteps-planning-left-obstacle-multigoal-v0:
     <<: *footsteps-planning              
 footsteps-planning-any-obstacle-multigoal-v0:
     <<: *footsteps-planning
+# Microduck: same hyperparameters as Sigmaban (unchanged on purpose); plateaus at ~0.5M steps, 15M is not needed
+microduck-footsteps-any-obstacle-multigoal-v0:
+    <<: *footsteps-planning
