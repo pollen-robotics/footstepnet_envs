@@ -149,7 +149,7 @@ retrain both the planner and the policy.
 | this code | `pollen-robotics/footstepnet_envs`, branch `microduck` |
 | planner ONNX + its CrossQ checkpoint (private) | Hub `pollen-robotics/microduck-footstepnet` (mirror: `apirrone/microduck-footstepnet`, public) |
 | planner + tracking policy + printable patterns and tag sheets (private) | Hub `pollen-robotics/microduck-footsteps` (mirror: `apirrone/microduck-footsteps`, public, which the runtime fetches today) |
-| the two training runs (logs, all checkpoints) | `logs/crossq/microduck-footsteps-any-obstacle-multigoal-v0_{1,2}` (git-ignored; copies on COACH in `~/footstepnet_microduck/footstepnet/logs/` and in microduck_rl `footstepnet/logs/`) |
+| the two training runs (logs, all checkpoints) | `logs/crossq/microduck-footsteps-any-obstacle-multigoal-v0_{1,2}` (git-ignored, local; a copy on COACH in `~/footstepnet_microduck/footstepnet/logs/`; the models themselves are on the Hub) |
 | tracking policy training | microduck_rl, branch `footsteps`; wandb `pollen-robotics/mjlab_microduck/m09310ur` |
 | robot runtime | `pollen-robotics/microduck`, branch `footsteps` (`duck-footstep-control`, `robotd`, `robotctl`) |
 | full write-up | microduck_rl `docs/footsteps_policy.md` |
